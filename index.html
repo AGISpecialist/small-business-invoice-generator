@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create clean, print-ready invoices in your browser. Dynamic line items, discount and VAT, totals in BDT, drafts saved locally.">
+  <title>Small Business Invoice Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container">
+      <h1>Small Business Invoice Generator</h1>
+      <p>Fill in the details, check the live preview, then print or save as
+         PDF. Your draft is saved in this browser only — nothing is uploaded.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card editor no-print" aria-labelledby="editor-heading">
+      <h2 id="editor-heading">Invoice details</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="businessName">Business name</label>
+          <input type="text" id="businessName" placeholder="Your business name" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="customerName">Customer name</label>
+          <input type="text" id="customerName" placeholder="Customer name" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="invoiceNo">Invoice number</label>
+          <input type="text" id="invoiceNo" placeholder="e.g. INV-001" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="invoiceDate">Invoice date</label>
+          <input type="date" id="invoiceDate">
+        </div>
+      </div>
+
+      <h3>Items</h3>
+      <div class="items-head" aria-hidden="true">
+        <span>Description</span><span>Qty</span><span>Unit price (৳)</span><span>Amount</span><span></span>
+      </div>
+      <div id="itemsContainer"></div>
+      <button type="button" class="btn btn-secondary" id="addItemBtn">+ Add item</button>
+
+      <div class="field-row totals-inputs">
+        <div class="field">
+          <label for="discountPercent">Discount (%)</label>
+          <input type="number" id="discountPercent" min="0" max="100" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <label for="vatPercent">VAT (%)</label>
+          <input type="number" id="vatPercent" min="0" max="100" step="0.01" value="0">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" rows="2" placeholder="Payment terms, thank-you note, etc."></textarea>
+      </div>
+
+      <p class="error" id="errorBox" role="alert" hidden></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="printBtn">Print / Save as PDF</button>
+        <button type="button" class="btn btn-danger" id="clearBtn">Clear / Reset</button>
+        <span class="save-status" id="saveStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="invoice-paper" id="invoicePreview" aria-labelledby="preview-heading">
+      <h2 id="preview-heading" class="visually-hidden">Invoice preview</h2>
+      <div class="invoice-top">
+        <div>
+          <p class="invoice-business" id="pvBusiness">Your business name</p>
+          <p class="invoice-label">INVOICE</p>
+        </div>
+        <dl class="invoice-meta">
+          <div><dt>Invoice no.</dt><dd id="pvInvoiceNo">—</dd></div>
+          <div><dt>Date</dt><dd id="pvDate">—</dd></div>
+        </dl>
+      </div>
+
+      <p class="invoice-billto">Bill to: <strong id="pvCustomer">Customer name</strong></p>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th scope="col">Description</th>
+            <th scope="col" class="num">Qty</th>
+            <th scope="col" class="num">Unit price</th>
+            <th scope="col" class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="pvItems"></tbody>
+      </table>
+
+      <dl class="invoice-totals">
+        <div><dt>Subtotal</dt><dd id="pvSubtotal">৳0.00</dd></div>
+        <div id="pvDiscountRow"><dt id="pvDiscountLabel">Discount</dt><dd id="pvDiscount">৳0.00</dd></div>
+        <div id="pvVatRow"><dt id="pvVatLabel">VAT</dt><dd id="pvVat">৳0.00</dd></div>
+        <div class="grand"><dt>Grand total</dt><dd id="pvGrandTotal">৳0.00</dd></div>
+      </dl>
+
+      <p class="invoice-notes" id="pvNotes" hidden></p>
+      <p class="invoice-thanks">Thank you for your business.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p>Built by Mohammad Abu Jafar ·
+        <a href="https://github.com/AGISpecialist">github.com/AGISpecialist</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
